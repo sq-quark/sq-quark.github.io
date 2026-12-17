@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人云存储与多端同步速查手册 | Cloud Storage &amp; Sync Notes</title>
+  <meta name="description" content="独立整理的个人云存储与跨平台文件同步手册，涵盖主流国内与海外网盘对比、3-2-1 备份原则、多端传输技巧及常见故障排查清单。">
+  <link rel="canonical" href="https://sq-quark.github.io/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "个人云存储与多端同步速查手册",
+    "url": "https://sq-quark.github.io/",
+    "inLanguage": "zh-CN",
+    "description": "个人云盘、多端文件同步、3-2-1 备份策略与常见问题排查的独立技术笔记。"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">云存储与同步笔记</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" class="active">首页概览</a>
+        <a href="multi-device-sync.html">多端同步指南</a>
+        <a href="troubleshooting.html">故障排查清单</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">独立整理 · 持续更新</span>
+      <h1>个人云存储与多端同步速查手册</h1>
+      <p class="lead">
+        一份面向个人用户、内容创作者与多设备办公人群的云盘使用笔记。系统梳理常见网盘的跨端能力、个人数据 3-2-1 备份结构，以及日常高频问题的排查思路。
+      </p>
+    </section>
+
+    <section class="content-box">
+      <h2>一、主流个人云盘核心特性对比</h2>
+      <p>
+        不同云存储服务在客户端覆盖、大文件上传体验、在线预览以及跨区访问上各有侧重。实际工作流中，往往需要结合本地存储与一到两款云盘互补使用：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>服务名称</th>
+              <th>常见客户端覆盖</th>
+              <th>主要优势场景</th>
+              <th>使用注意</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>夸克网盘</strong></td>
+              <td>Web / Windows / macOS / iOS / Android / TV</td>
+              <td>国内大文件转存、多端同步、移动端文档扫描与高清播放</td>
+              <td>网页端与客户端在批量传输、大文件续传上有功能差异</td>
+            </tr>
+            <tr>
+              <td><strong>百度网盘</strong></td>
+              <td>Web / 全平台客户端 / NAS 插件</td>
+              <td>老牌生态、历史资源留存广、企业/个人套件丰富</td>
+              <td>非会员单线程下载易受限，需注意客户端常驻后台资源占用</td>
+            </tr>
+            <tr>
+              <td><strong>阿里云盘</strong></td>
+              <td>Web / 桌面端 / 移动端 / TV / 第三方 WebDAV</td>
+              <td>界面简洁、支持挂载生态较丰富、适合个人影音与资料库</td>
+              <td>不同权益档位对第三方接口与容量策略调整较频繁</td>
+            </tr>
+            <tr>
+              <td><strong>Google Drive</strong></td>
+              <td>Web / Windows / macOS / 移动端</td>
+              <td>海外文档协作（Docs/Sheets）、生态联动强、跨国团队常用</td>
+              <td>免费空间与 Gmail/Photos 共享，国内网络环境需合规通道</td>
+            </tr>
+            <tr>
+              <td><strong>OneDrive</strong></td>
+              <td>Windows 深度集成 / macOS / 移动端</td>
+              <td>Office 文档实时自动保存、按需文件（Files On-Demand）省空间</td>
+              <td>国内直连同步速度波动较大，大体积素材同步建议配合本地盘</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        如果你日常以国内多端（PC、Mac、手机、电视）备份与大文件传输为主，可以参考这份更细致的第三方整理站：
+        <a href="https://sq-quark.com/" target="_blank" rel="noopener">夸克网盘全平台客户端与使用指南（sq-quark.com）</a>，里面对各系统安装步骤与功能边界做了集中汇总。
+      </p>
+    </section>
+
+    <section class="content-box">
+      <h2>二、个人数据的 3-2-1 备份原则</h2>
+      <p>任何单一云盘都不应作为重要数据的唯一存放地。对于工作源文件、家庭照片和项目文档，建议至少遵循经典的 <strong>3-2-1 策略</strong>：</p>
+      <ul>
+        <li><strong>3 份副本</strong>：原始工作设备上的 1 份 + 至少 2 份独立备份。</li>
+        <li><strong>2 种介质</strong>：例如本地外接固态硬盘 / NAS 与云端网盘分离，避免同一种故障导致全损。</li>
+        <li><strong>1 份异地</strong>：云存储天然充当异地副本；对极其敏感的个人资料，建议先在本地用加密压缩包（如 7-Zip AES-256）处理后再上传。</li>
+      </ul>
+      <div class="callout">
+        <strong>实用小习惯：</strong>给云盘根目录按 <code>01_进行中项目</code>、<code>02_归档备份</code>、<code>03_多端临时中转</code> 建立统一命名规范，能大幅减少重复文件堆积和空间告警。
+      </div>
+    </section>
+
+    <section>
+      <h2>三、专题指南目录</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3><a href="multi-device-sync.html">多端同步与大文件传输实战</a></h3>
+          <p>拆解网页版与桌面客户端的适用边界、Windows / macOS / 手机 / TV 协同用法，以及大体积视频和压缩包的稳定上传方法。</p>
+          <a href="multi-device-sync.html">阅读全文 →</a>
+        </article>
+        <article class="card">
+          <h3><a href="troubleshooting.html">云盘常见问题与故障排查清单</a></h3>
+          <p>覆盖空间不足清理、下载速度慢定位、登录异常排查，以及苹果/微信/支付宝渠道的自动续费核查步骤。</p>
+          <a href="troubleshooting.html">阅读全文 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 云存储与同步笔记 · 独立第三方学习与文档汇总，非任何品牌官方网站。</span>
+      <span>延伸参考：<a href="https://sq-quark.com/" target="_blank" rel="noopener">sq-quark.com 中文教程站</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国内云盘常见问题排查清单：空间满、限速、登录异常与续费管理 | 云存储与同步笔记</title>
+  <meta name="description" content="系统整理国内常见云盘使用中的四大高频问题：空间不足清理、下载限速定位、账号登录异常排查以及自动续费取消路径核查。">
+  <link rel="canonical" href="https://sq-quark.github.io/troubleshooting.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">云存储与同步笔记</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页概览</a>
+        <a href="multi-device-sync.html">多端同步指南</a>
+        <a href="troubleshooting.html" class="active">故障排查清单</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="content-box">
+      <span class="badge">排查清单</span>
+      <h1>国内云盘常见问题排查清单：空间、速度、登录与续费管理</h1>
+      <div class="meta">分类：排错与维护 · 建议按步骤从上到下逐项排除</div>
+
+      <p>
+        云盘日常使用中最容易卡壳的通常是四类问题：<strong>提示空间不足、下载速度异常偏低、新设备登录异常、以及会员自动续费忘记关闭</strong>。下面整理了一套通用的快速定位清单。
+      </p>
+
+      <h2>一、空间莫名其妙满了怎么办？</h2>
+      <ol>
+        <li><strong>先检查“回收站”</strong>：很多网盘删除文件后会在回收站保留 10~30 天，期间依然占用已用配额，彻底清空回收站才能立即释放空间。</li>
+        <li><strong>按“文件大小”倒序排查</strong>：优先找出重复转存的视频、安装包、旧手机整机备份包。</li>
+        <li><strong>清理手机相册重复备份</strong>：更换手机或重装 App 后，容易产生同一批照片的二次备份目录，建议定期合并去重。</li>
+      </ol>
+
+      <h2>二、下载速度突然变慢如何定位？</h2>
+      <ul>
+        <li><strong>区分网页端与客户端</strong>：浏览器自带单线程下载器往往较慢且不支持高速通道，优先切换到桌面客户端测试。</li>
+        <li><strong>检查本地网络与代理</strong>：如果电脑开启了全局代理/VPN，访问国内云盘节点可能会绕路海外导致速度暴跌，建议将国内网盘域名加入直连规则或暂时关闭代理测试。</li>
+        <li><strong>确认硬盘写入瓶颈与杀毒软件扫描</strong>：同时下载多个大文件到机械硬盘或移动硬盘时，磁盘 100% 占用也会拖慢整体速率，将同时下载任务数调至 2~3 个通常更稳定。</li>
+      </ul>
+
+      <h2>三、账号登录异常或收不到验证码</h2>
+      <ul>
+        <li>确认当前客户端版本是否为最新正式版，过旧版本可能因接口升级导致登录失败。</li>
+        <li>如果切换了新网络环境触发风控，尝试在已登录的旧手机端通过<strong>扫码登录</strong>，通常比短信验证码更顺利。</li>
+        <li>定期在“账号安全 / 登录设备管理”中移除早已不用的旧电脑或公共设备。</li>
+      </ul>
+
+      <h2>四、会员自动续费怎么核查与关闭？</h2>
+      <p>
+        不少人以为在网盘 App 里卸载软件就会停止扣费，实际上自动续费绑定在<strong>支付渠道侧</strong>。建议根据当初开通时的付款方式逐一检查：
+      </p>
+      <ul>
+        <li><strong>支付宝</strong>：我的 → 右上角设置 → 支付设置 → 免密支付/自动扣款 → 找到对应项目关闭服务。</li>
+        <li><strong>微信支付</strong>：我 → 服务 → 钱包 → 支付设置 → 扣费服务 → 选择对应签约项目关闭。</li>
+        <li><strong>苹果 App Store（iOS）</strong>：系统设置 → 顶部 Apple ID → 订阅 → 找到对应服务取消订阅。</li>
+      </ul>
+
+      <div class="callout">
+        <strong>补充资料：</strong>如果你遇到的是夸克网盘相关的具体报错、容量清理或自动续费图文指引，可以进一步对照这份整理好的
+        <a href="https://sq-quark.com/" target="_blank" rel="noopener">夸克网盘常见问题排查与帮助文档（sq-quark.com）</a>，按对应场景查找解决方案。
+      </div>
+
+      <p><a href="index.html">← 返回首页概览</a> · <a href="multi-device-sync.html">查看：多端同步实战指南 →</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 云存储与同步笔记 · 独立第三方教程整理</span>
+      <span><a href="index.html">首页</a> · <a href="multi-device-sync.html">多端同步指南</a></span>
+    </div>
+  </footer>
+</body>
+</html>

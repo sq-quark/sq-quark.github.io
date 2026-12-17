@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows / macOS / 手机 / TV 多端同步与大文件传输实战 | 云存储与同步笔记</title>
+  <meta name="description" content="详细对比网盘网页版与桌面客户端的功能边界，整理 Windows、macOS、移动端与电视端跨设备传输大文件的稳定工作流。">
+  <link rel="canonical" href="https://sq-quark.github.io/multi-device-sync.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">云存储与同步笔记</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页概览</a>
+        <a href="multi-device-sync.html" class="active">多端同步指南</a>
+        <a href="troubleshooting.html">故障排查清单</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="content-box">
+      <span class="badge">实战指南</span>
+      <h1>Windows / macOS / 手机 / TV 多端同步与大文件传输实战</h1>
+      <div class="meta">分类：跨平台工作流 · 适合人群：多设备办公与大文件备份用户</div>
+
+      <p>
+        很多人在使用国内网盘时，习惯直接在浏览器打开网页版操作，但在传输几个 GB 的工程文件或批量同步几百张照片时，往往会遇到中断、重传失败或浏览器卡死的问题。理解<strong>网页版与客户端的边界</strong>，是搭好跨设备同步流的第一步。
+      </p>
+
+      <h2>1. 网页版 vs 桌面客户端：什么时候该用哪个？</h2>
+      <ul>
+        <li><strong>适合直接用网页版（Web）</strong>：临时查找单个文档、在线预览 PDF / Office 文件、在非本人电脑上快速转存分享链接、管理目录结构。</li>
+        <li><strong>建议安装桌面客户端（Windows / macOS）</strong>：上传或下载单文件超过 1GB 的素材包、需要断点续传、批量拖拽整个多层级文件夹、开启指定本地目录的定时自动备份。</li>
+      </ul>
+
+      <h2>2. 不同终端的协同分工建议</h2>
+      <h3>桌面端（Windows / macOS）作为“资料整理中心”</h3>
+      <p>
+        文件重命名、目录归档、压缩打包和校验尽量在电脑端完成。如果同时使用 Windows 和 macOS，注意文件名中避免包含 <code>/ \ : * ? &quot; &lt; &gt; |</code> 等特殊字符，也不要使用过长的嵌套路径，防止跨系统同步时报错。
+      </p>
+
+      <h3>移动端（iOS / Android）作为“采集与轻阅览终端”</h3>
+      <p>
+        开启手机相册自动备份前，建议先在设置中限定<strong>仅 Wi-Fi 环境上传</strong>，并确认是否保留原图格式（如 iPhone 的 HEIC / Live Photo）。外出临时查阅资料时，对常用文档提前点选“离线可用”，能避免弱网环境反复加载。
+      </p>
+
+      <h3>电视端（TV）作为“单向播放终端”</h3>
+      <p>
+        TV 端受遥控器交互和内存限制，不适合复杂文件管理。更顺手的流程是：在电脑或手机端先把片源、课件归类到单独的 <code>TV_播放列表</code> 文件夹，电视端只做登录与播放，体验会干净很多。
+      </p>
+
+      <h2>3. 大文件稳定传输的 4 个细节</h2>
+      <ol>
+        <li><strong>大体积零碎文件先打包</strong>：几千个几十 KB 的小文件直接同步极慢，打包成单个 <code>.zip</code> 或 <code>.7z</code> 后上传速度通常会快数倍。</li>
+        <li><strong>避免直接同步正在读写中的数据库或剪辑缓存</strong>：例如剪映缓存、Git 仓库的 <code>node_modules</code> 或虚拟机镜像，这类高频变动文件会持续触发客户端重复上传。</li>
+        <li><strong>分卷压缩降低重传成本</strong>：超过 10GB 的归档文件，可以按 2GB~4GB 分卷压缩，即使某一卷网络波动损坏也只需重传单个分卷。</li>
+        <li><strong>保留基础校验信息</strong>：重要素材上传后，核对文件大小或 MD5/SHA256 哈希值，确保完整落盘。</li>
+      </ol>
+
+      <div class="callout">
+        <strong>延伸参考：</strong>如果你正在配置夸克网盘的 Windows、macOS、Android 或 TV 多端环境，想对照各版本功能差异与安装指引，可以查看
+        <a href="https://sq-quark.com/" target="_blank" rel="noopener">夸克网盘多端客户端与网页版使用手册</a>，按对应系统一步步对照设置。
+      </div>
+
+      <p><a href="index.html">← 返回首页概览</a> · <a href="troubleshooting.html">继续阅读：故障排查清单 →</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 云存储与同步笔记 · 独立第三方教程整理</span>
+      <span><a href="index.html">首页</a> · <a href="troubleshooting.html">故障排查</a></span>
+    </div>
+  </footer>
+</body>
+</html>
