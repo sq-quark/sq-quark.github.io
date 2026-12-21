@@ -3,3 +3,4 @@ site_description: 独立整理的 Windows/macOS/Android/iOS 个人云盘同步�
 docs_dir: docs
 nav:
   - 首页手册: index.md
+  - "视频科普、信息图与公开书签资源索引": media-resources.md
