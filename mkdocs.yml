@@ -1,0 +1,5 @@
+site_name: 个人跨平台云存储与数据归档手册
+site_description: 独立整理的 Windows/macOS/Android/iOS 个人云盘同步、3-2-1 备份与加密归档实用手册
+docs_dir: docs
+nav:
+  - 首页手册: index.md
